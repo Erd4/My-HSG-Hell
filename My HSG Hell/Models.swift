@@ -119,6 +119,37 @@ struct StudyPhase: Identifiable {
     }
 }
 
+// MARK: - Lecture
+
+struct Lecture: Identifiable, Codable {
+    let id: String
+    let courseId: String
+    let number: Int          // Lecture 1, 2, 3…
+    let date: Date
+    let title: String        // e.g. "Lecture 3" or "Block Day 2"
+    let isDoubleSession: Bool
+    var isCompleted: Bool
+
+    var daysUntil: Int {
+        Calendar.current.dateComponents([.day], from: Calendar.current.startOfDay(for: Date()),
+                                        to: Calendar.current.startOfDay(for: date)).day ?? 0
+    }
+
+    var isPast: Bool { date < Date() }
+
+    var dateString: String {
+        let fmt = DateFormatter()
+        fmt.dateFormat = "EEE, MMM d"
+        return fmt.string(from: date)
+    }
+
+    var shortDateString: String {
+        let fmt = DateFormatter()
+        fmt.dateFormat = "MMM d"
+        return fmt.string(from: date)
+    }
+}
+
 // MARK: - ECTS Week Snapshot
 
 struct ECTSWeek: Identifiable {

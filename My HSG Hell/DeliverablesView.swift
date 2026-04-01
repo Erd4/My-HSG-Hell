@@ -211,7 +211,7 @@ struct DeliverablesView: View {
         .padding()
         .background {
             RoundedRectangle(cornerRadius: 14)
-                .fill(d.isCompleted ? Color.green.opacity(0.04) : .ultraThinMaterial)
+                .fill(d.isCompleted ? AnyShapeStyle(Color.green.opacity(0.04)) : AnyShapeStyle(.ultraThinMaterial))
                 .shadow(color: .black.opacity(d.isCompleted ? 0.02 : 0.06), radius: 6, y: 2)
         }
     }
